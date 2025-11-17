@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tms-backend
+  template:
+    metadata:
+      labels:
+        app: tms-backend
+    spec:
+      containers:
+        - name: tms-backend
+          image: your-docker-image:latest  # change this
+          ports:
+            - containerPort: 8080
+apiVersion: v1
+kind: Service
+metadata:
+  name: tms-backend-service
+spec:
+  type: ClusterIP
+  selector:
+    app: tms-backend
+  ports:
+    - port: 80
+      targetPort: 8080
